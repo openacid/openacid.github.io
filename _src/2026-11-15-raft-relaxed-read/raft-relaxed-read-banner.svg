@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="800" viewBox="0 0 1600 800" role="img" aria-labelledby="title desc">
+  <title id="title">OpenRaft relaxed read: linearizable reads without waiting for apply to catch up with commit</title>
+  <desc id="desc">An off-white banner with deep green typography and a mint-leaf photograph. Relaxed reads on the leader wait for the current leader's noop to be applied, rather than waiting for apply to catch up with commit.</desc>
+  <defs>
+    <clipPath id="photo-crop">
+      <path d="M 1000,0 H 1600 V 800 H 865 C 955,620 835,405 920,220 C 955,143 1015,80 1000,0 Z"/>
+    </clipPath>
+    <style>
+      .sans { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="800" fill="#f5f5ec"/>
+  <!-- A pale echo of the image edge keeps the photograph from feeling boxed in. -->
+  <path d="M 968,0 H 1600 V 800 H 831 C 921,620 801,405 886,220 C 921,143 983,80 968,0 Z" fill="#dce8ce"/>
+  <g clip-path="url(#photo-crop)">
+    <image x="820" y="0" width="800" height="800" preserveAspectRatio="xMidYMid slice" xlink:href="raft-relaxed-read-banner-bg.png"/>
+  </g>
+
+  <!-- Only the product, feature, and core benefit remain visible. -->
+  <text class="sans" x="88" y="123" fill="#244f37" font-size="40" font-weight="600">OpenRaft</text>
+  <g class="sans" fill="#153e2b" font-size="144" font-weight="700" letter-spacing="-6">
+    <text x="80" y="337">Relaxed</text>
+    <text x="80" y="478">read<tspan fill="#4f8553">.</tspan></text>
+  </g>
+  <g class="sans" fill="#405d44" font-size="42" font-weight="400" letter-spacing="-0.5">
+    <text x="88" y="598">Less waiting.</text>
+    <text x="88" y="654">Still linearizable.</text>
+  </g>
+</svg>
