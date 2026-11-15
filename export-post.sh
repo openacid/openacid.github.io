@@ -127,7 +127,7 @@ build()
     acid_md2html "./md2-local/$name-$platform-remote.md" "./md2-local/$name-$platform-remote.html"
 
     # Upload
-    aws s3 sync ./md2-local/ s3://bed/
+    aws s3 --profile r2 sync ./md2-local/ s3://bed/
 
     echo "Built online md:"
     echo ""
