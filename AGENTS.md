@@ -124,6 +124,13 @@ Commit a new post as one commit that holds every language version with its
 images and their sources, using a subject such as
 `docs: posts: add relaxed read post`.
 
+The page template prints `Article link: <URL>` above and below every post
+(`layouts/_partials/article-link.html`), and `export-post.sh` runs
+`add-article-link.py` to add the same line at the top of an export and before
+its link definitions. A `-cn` post links to its English version, the file
+without the `-cn` suffix, when that version exists; any other post links to
+its own `url`. Do not write the line in the sources.
+
 Preserve the original `$` and `$$` math syntax in `_src/`; md2zhihu's
 `hugo` platform converts it to Hugo's delimiters.
 

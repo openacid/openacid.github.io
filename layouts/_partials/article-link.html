@@ -1,1 +1,12 @@
-<p class="article-link">Article link: <a href="{{ .Permalink }}">{{ .Permalink }}</a></p>
+{{- /* A -cn post links to its English version, the page without the -cn suffix, when that page exists. */ -}}
+{{- $target := . -}}
+{{- with .File -}}
+  {{- $name := .ContentBaseName -}}
+  {{- if strings.HasSuffix $name "-cn" -}}
+    {{- $en := strings.TrimSuffix "-cn" $name -}}
+    {{- with site.GetPage (printf "/posts/%s/%s" $en $en) -}}
+      {{- $target = . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<p class="article-link">Article link: <a href="{{ $target.Permalink }}">{{ $target.Permalink }}</a></p>

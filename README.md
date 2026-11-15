@@ -55,6 +55,7 @@ md2zhihu 的 `hugo` 平台改写 `$$...$$` 公式。kramdown 把前后都是空�
 | `static/py/`、`static/assets/images/banner/` 等 | 旧站的 36 个文件，没有页面引用它们；放在这里，它们的旧网址才能继续访问 |
 | `content/_index.md` | 首页；同时让旧网址 `/page2/` 跳转到首页 |
 | `export-post.sh` | 生成文章的知乎版和微信版，并上传到 R2 |
+| `add-article-link.py` | 由 `export-post.sh` 调用，在导出的文章开头和链接定义之前加上文章链接 |
 
 ## 原稿的 front matter
 

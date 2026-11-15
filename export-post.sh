@@ -23,8 +23,6 @@ acid_md2html()
     local src_path="$1"
     local output_path="$2"
 
-    # TODO: add original link
-
     {
         cat <<-END
 <!doctype html>
@@ -118,6 +116,11 @@ build()
         --md-output        ./md2-local/$name-$platform-remote.md \
         --rewrite          "^$title/" "$url_base/$title/" \
         $fn
+
+    # Add the article link that the site shows above and below the post
+    python3 add-article-link.py "$fn" \
+        ./md2-local/$name-$platform.md \
+        ./md2-local/$name-$platform-remote.md
 
     cp static/assets/images/qrcode-hori.jpg ./md2-local/
     cp static/assets/css/github-markdown.css ./md2-local/
